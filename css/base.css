@@ -155,11 +155,10 @@ aside.notice code {
 ==============================*/
 .terminal {
   margin: 1.5rem 0;
-  overflow-wrap: anywhere;
-}
-
-.terminal div {
+  font: inherit;
   white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 .terminal-prompt {
@@ -184,6 +183,7 @@ aside.notice code {
 }
 
 .terminal-line {
+  display: block;
   animation: terminal-show 1ms var(--start) backwards;
 }
 
