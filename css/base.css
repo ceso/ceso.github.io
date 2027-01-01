@@ -149,3 +149,107 @@ aside.notice {
 aside.notice code {
   color: var(--hovercolor);
 }
+
+/*==============================
+  Terminal
+==============================*/
+.terminal {
+  margin: 1.5rem 0;
+  overflow-wrap: anywhere;
+}
+
+.terminal div {
+  white-space: pre-wrap;
+}
+
+.terminal-prompt {
+  font-weight: bold;
+  color: var(--hovercolor);
+}
+
+.terminal-command {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  color: var(--headingcolor);
+}
+
+.terminal-command::after {
+  position: absolute;
+  inset: 0 0 0 100%;
+  content: "";
+  background: linear-gradient(var(--fontcolor), var(--fontcolor)) 0 0 / 1ch 100% no-repeat var(--bgcolor);
+  animation: terminal-type var(--typing) steps(var(--length)) var(--start) backwards;
+}
+
+.terminal-line {
+  animation: terminal-show 1ms var(--start) backwards;
+}
+
+.terminal-output {
+  padding-left: calc(var(--indent) * 1ch);
+  text-indent: calc(var(--indent) * -1ch);
+}
+
+.terminal-fetch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: flex-start;
+  margin: 0.5rem 0;
+}
+
+.terminal-image {
+  position: relative;
+  flex: 0 1 368px;
+}
+
+.terminal-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.terminal-image::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.22) 2px 4px);
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--fontcolor);
+  animation: terminal-blink 1s steps(1) infinite;
+}
+
+@keyframes terminal-show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes terminal-type {
+  from {
+    left: 0;
+  }
+}
+
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-line,
+  .terminal-command::after,
+  .terminal-cursor {
+    animation: none;
+  }
+}
